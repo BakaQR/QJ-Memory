@@ -11,7 +11,7 @@ pub fn create_tray(app: &mut tauri::App) -> tauri::Result<()> {
 
     let tray = TrayIconBuilder::with_id("main")
         .icon(app.default_window_icon().unwrap().clone())
-        .tooltip("Coffee List")
+        .tooltip("QJ Memory")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {

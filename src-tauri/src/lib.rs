@@ -55,22 +55,22 @@ fn notify_sticky(
 }
 
 // 开发环境不阻止大多数快捷键
-#[cfg(debug_assertions)]
-fn prevent_default() -> tauri::plugin::TauriPlugin<tauri::Wry> {
-    use tauri_plugin_prevent_default::Flags;
-    tauri_plugin_prevent_default::Builder::new()
-        .with_flags(Flags::CONTEXT_MENU | Flags::PRINT | Flags::DOWNLOADS)
-        .build()
-}
+// #[cfg(debug_assertions)]
+// fn prevent_default() -> tauri::plugin::TauriPlugin<tauri::Wry> {
+//     use tauri_plugin_prevent_default::Flags;
+//     tauri_plugin_prevent_default::Builder::new()
+//         .with_flags(Flags::CONTEXT_MENU | Flags::PRINT | Flags::DOWNLOADS)
+//         .build()
+// }
 
 // 生产环境测试，允许快捷键
-#[cfg(not(debug_assertions))]
-fn prevent_default() -> tauri::plugin::TauriPlugin<tauri::Wry> {
-    use tauri_plugin_prevent_default::Flags;
-    tauri_plugin_prevent_default::Builder::new()
-        .with_flags(Flags::CONTEXT_MENU | Flags::PRINT | Flags::DOWNLOADS)
-        .build()
-}
+// #[cfg(not(debug_assertions))]
+// fn prevent_default() -> tauri::plugin::TauriPlugin<tauri::Wry> {
+//     use tauri_plugin_prevent_default::Flags;
+//     tauri_plugin_prevent_default::Builder::new()
+//         .with_flags(Flags::CONTEXT_MENU | Flags::PRINT | Flags::DOWNLOADS)
+//         .build()
+// }
 
 // 生产环境阻止所有快捷键
 // #[cfg(not(debug_assertions))]
@@ -107,10 +107,19 @@ pub fn run() {
                 .set_focus();
         }))
         .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_window_state::Builder::new().build())
+        // .plugin(tauri_plugin_window_state::Builder::new().build())
+        .plugin(
+            tauri_plugin_window_state::Builder::new()
+                .with_state_flags(
+                    // 只去掉「装饰」这一位，尺寸/位置/最大化等照旧恢复
+                    tauri_plugin_window_state::StateFlags::all()
+                        & !tauri_plugin_window_state::StateFlags::DECORATIONS,
+                )
+                .build(),
+        )
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_opener::init())
-        .plugin(prevent_default())
+        // .plugin(prevent_default())
         .setup(|app| {
             tray::create_tray(app)?;
             Ok(())
