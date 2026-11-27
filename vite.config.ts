@@ -14,7 +14,7 @@ import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 import tailwindcss from '@tailwindcss/vite';
 
 // vue-devtools
-import VueDevtools from 'vite-plugin-vue-devtools'
+// import VueDevtools from 'vite-plugin-vue-devtools'
 
 // https://icon-sets.iconify.design/
 import iconifyOffline from 'vite-plugin-iconify-offline';
@@ -28,9 +28,9 @@ export default defineConfig(async () => ({
     AutoImport({
       resolvers: [ElementPlusResolver()],
     }),
-    VueDevtools({
-      componentInspector: true,
-    }),
+    // VueDevtools({
+    //   componentInspector: true,
+    // }),
     Components({
       // auto import ant-design-vue components
       resolvers: [

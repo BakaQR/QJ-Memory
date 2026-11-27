@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="QJ Memory">
+  <title>QJ Memory</title>
+
+  <!-- 背景：圆角方形，圆角半径 55（占边长 22.9%） -->
+  <rect x="8" y="8" width="240" height="240" rx="55" fill="#2592ff" />
+
+  <g fill="#ffffff">
+    <!-- 内存条：5 根针脚（顶部被外框中线覆盖，视觉上从框底伸出） -->
+    <rect x="72"  y="160" width="8" height="32" rx="4" />
+    <rect x="106"  y="160" width="8" height="32" rx="4" />
+    <rect x="142" y="160" width="8" height="32" rx="4" />
+    <rect x="176" y="160" width="8" height="32" rx="4" />
+
+    <!-- 内存条外框：外沿 47..208 × 85..166，线宽 10 -->
+    <rect x="52" y="90" width="152" height="72" rx="19" fill="none"
+          stroke="#ffffff" stroke-width="10" />
+
+    <!-- 3 颗芯片，各自独立 -->
+    <rect x="72"  y="106" width="32" height="38" rx="6" />
+    <rect x="112" y="106" width="32" height="38" rx="6" />
+    <rect x="152" y="106" width="32" height="38" rx="6" />
+  </g>
+</svg>

@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@theme {
+  /* 背景颜色 */
+  --color-bgPrimary: #ffffff;
+  --color-bgSecond: #f9f9f9;
+
+  /* 主题色 */
+  --color-primary: #2592ff;
+  --color-primaryHover: #79bbff;
+  --color-primaryActive: #337ecc;
+  --color-danger: #F56C6C;
+  --color-dangerHover: #c45656;
+  --color-dangerActive: #f89898;
+  --color-info: #909399;
+  --color-infoHover: #73767a;
+  --color-infoActive: #b1b3b8;
+
+}

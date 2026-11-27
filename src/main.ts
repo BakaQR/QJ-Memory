@@ -19,16 +19,11 @@ await initialStore()
 import { updateTrayState } from '@renderer/tauri/tray-manager'
 await updateTrayState()
 
-// 静默启动
-import { silentStart } from '@renderer/tauri/autostart'
-await silentStart()
-
 // 注册便签系统通知事件
 import { registerNoteCardTimerTask } from '@renderer/utils/notification-timer'
 await registerNoteCardTimerTask()
 
 const app = createApp(App)
-
 app.use(router)
 app.use(pinia)
 
@@ -36,3 +31,9 @@ app.use(pinia)
 await initializeStore()
 
 app.mount('#app')
+
+// 静默启动
+import { silentStart } from '@renderer/tauri/autostart'
+await silentStart()
+
+

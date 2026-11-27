@@ -5,6 +5,54 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tauri + Vue + Typescript App</title>
+    <script>
+      // 启动期错误兜底：必须在入口模块之前执行，所以放 head 里的普通 script
+      (function () {
+        var reported = false
+
+        function report(label, detail) {
+          if (reported) return
+          reported = true
+          var text = '[' + label + '] ' + detail
+          var paint = function () {
+            var el = document.createElement('pre')
+            el.style.cssText =
+              'position:fixed;inset:0;z-index:2147483647;margin:0;padding:16px;' +
+              'background:#fff;color:#c62828;font:12px/1.6 Consolas,monospace;' +
+              'white-space:pre-wrap;overflow:auto'
+            el.textContent = text
+            document.body.appendChild(el)
+          }
+          if (document.body) paint()
+          else document.addEventListener('DOMContentLoaded', paint)
+        }
+
+        // 1. 资源加载失败（开发环境那两条 404 会走到这里）
+        //    capture=true 才能捕获 script/img 这类不冒泡的错误
+        window.addEventListener('error', function (e) {
+          var t = e.target
+          if (t && t !== window && t.tagName) {
+            report('resource', (t.src || t.href || t.tagName) + ' 加载失败')
+            return
+          }
+          report('error', (e.error && e.error.stack) || e.message || String(e))
+        }, true)
+
+        // 2. 未被捕获的 Promise 拒绝（顶级 await 抛错会走到这里）
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason
+          report('rejection', (r && (r.stack || r.message)) || String(r))
+        })
+
+        // 3. 看门狗：模块没跑起来 / 卡住时，10 秒后也能看到提示
+        setTimeout(function () {
+          var app = document.getElementById('app')
+          if (app && app.childElementCount === 0) {
+            report('timeout', '10 秒内应用没有挂载，当前地址：' + location.href)
+          }
+        }, 10000)
+      })()
+    </script>
   </head>
 
   <body>
