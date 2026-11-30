@@ -1,6 +1,6 @@
 <template>
-  <a-button type="text" class="p-0! h-8! w-8! flex! justify-center items-center">
-    <Icon :width="props.size" height="props.size" :icon="props.icon"></Icon>
+  <a-button type="text" class="button p-0! h-8! w-8! flex! justify-center items-center">
+    <Icon class="icon" :width="props.size" :height="props.size" :icon="props.icon" />
   </a-button>
 </template>
 
@@ -10,7 +10,7 @@ import { Icon } from '@iconify/vue'
 const props = defineProps({
   icon: {
     type: String,
-    default: 'lucide:bot-x',
+    default: 'lucide-extended:bird-duotone',
   },
   size: {
     type: String,
@@ -18,8 +18,23 @@ const props = defineProps({
   }
 })
 
-// const emit = defineEmits<{
-//   (e: 'update:checked', value: boolean): void
-// }>()
-
 </script>
+<style scoped lang="scss">
+.button {
+  .icon{
+    transition: all 0.2s ease;
+  }
+
+  &:hover {
+    .icon {
+      transform: scale(1.15);
+    }
+  }
+
+  &:active {
+    .icon {
+      transform: scale(0.9);
+    }
+  }
+}
+</style>

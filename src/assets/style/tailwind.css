@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
+/* tailwind 颜色  对齐 src\assets\style\_color.scss 中的颜色 */
+
 @theme {
   /* 背景颜色 */
   --color-bgPrimary: #ffffff;
   --color-bgSecond: #f9f9f9;
+  --color-bgSelected: #ececec;
+  --color-bgActive: #dddddd;
 
   /* 主题色 */
   --color-primary: #2592ff;

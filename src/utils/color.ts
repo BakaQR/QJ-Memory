@@ -3,6 +3,8 @@
 export const COLOR = {
   light_background_primary: '#ffffff',
   light_background_second: '#f5f5f5',
+  light_background_selected: '#ececec',
+  light_background_active: '#dddddd',
   light_primary: '#2592ff',
   light_primary_hover: '#79bbff',
   light_primary_active: '#337ecc',
