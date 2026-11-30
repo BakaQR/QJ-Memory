@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import App from '@renderer/App.vue'
-import router from '@renderer/router'
+import { router } from '@renderer/router'
 import { pinia, initializeStore } from '@renderer/pinia'
 
 // 全局样式

@@ -43,35 +43,18 @@
                 theme="light"
                 mode="inline"
                 class="bg-bgSecond! border-0!"
+                @click="handleMenuClick"
               >
-                <a-menu-item key="1" class="px-0!">
+                <a-menu-item v-for="item in menuItems" :key="item.path" class="px-0!">
                   <div class="flex justify-center items-center h-10">
-                    <Icon icon="lucide-extended:layout-dashboard-duotone" class="inline-block size-5"/>
-                  </div>
-                </a-menu-item>
-                <a-menu-item key="2" class="px-0!">
-                  <div class="flex justify-center items-center h-full">
-                    <Icon icon="lucide-extended:bird-duotone" class="inline-block size-5"/>
-                  </div>
-                </a-menu-item>
-                <a-menu-item key="3" class="px-0!">
-                  <div class="flex justify-center items-center h-full">
-                    <Icon icon="lucide-extended:bird-duotone" class="inline-block size-5"/>
+                    <Icon :icon="item.icon" class="inline-block size-5"/>
                   </div>
                 </a-menu-item>
               </a-menu>
             </a-layout-sider>
             <a-layout-content>
-              Content
+              <router-view />
             </a-layout-content>
-          </a-layout>
-        </a-layout>
-        <a-layout>
-
-          <a-layout>
-            <!-- router view -->
-            <!-- <router-view /> -->
-            <!-- router view -->
           </a-layout>
         </a-layout>
       </div>
@@ -81,71 +64,74 @@
 </template>
 
 <script setup lang="ts">
-import router from './router'
-import { computed, h, onMounted, reactive, ref } from 'vue'
+import { router, routes } from './router'
+import { computed, onMounted, ref } from 'vue'
 import zhCN_AntDesignVue from 'ant-design-vue/es/locale/zh_CN'
 import zhCN_ElementPlus from 'element-plus/es/locale/lang/zh-cn'
-import { useSettingsStore } from '@renderer/pinia/stores/setting-store'
-import { BookOutlined, SettingOutlined } from '@ant-design/icons-vue'
 import logoUrl from '@renderer/assets/icon/logo.svg'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { Icon } from '@iconify/vue'
+import { useRoute } from 'vue-router'
 
+// 组件语言设置
 const localeAntDesignVue = zhCN_AntDesignVue
 const localeElementPlus = zhCN_ElementPlus
 
+// 当前路由信息
+const route = useRoute()
+// 菜单图标 与路由 routes 的顺序一一对应
+const icons = [
+  "lucide-extended:layout-dashboard-duotone",
+  "lucide-extended:memory-stick-duotone",
+  "lucide-extended:broom-sparkles-duotone",
+  "lucide-extended:database-search-duotone",
+  "lucide-extended:settings-duotone"
+]
+// 路径与图标映射
+const menuItems = computed((): {path: string, icon: string}[] => {
+  return routes.map((item, index) => {
+    return {
+      path: item.path,
+      icon: icons[index]
+    }
+  })
+})
+
+// 侧边栏收缩用
 const collapsed = ref<boolean>(false)
-const selectedKeys = ref<string[]>(['/'])
 
-const storeSettings = useSettingsStore()
-
-const pageNoteCardTitle = computed(() =>
-  storeSettings.options.iconTooltip ? '便签' : ''
-)
-const pageSettingsTitle = computed(() =>
-  storeSettings.options.iconTooltip ? '设置' : ''
-)
-
-const items = reactive([
-  {
-    key: '/',
-    icon: () => h(BookOutlined, { class: 'text-4xl' }),
-    label: '便签',
-    title: pageNoteCardTitle,
-  },
-  {
-    key: '/settings',
-    icon: () => h(SettingOutlined),
-    label: '设置',
-    title: pageSettingsTitle,
-  },
-])
-
-// 路由跳转
-const handleMenuRouterTo = ({ key }: { key: string }) => {
-  router.push({ path: key })
+// 菜单选项 keys  用于路由跳转
+const selectedKeys = ref([route.path]);
+const handleMenuClick = ({ key }: { key: string }) => {
+  // router 是从 ./router 中导出的路由实例
+  router.push(key)
 }
 
+// 收缩侧边栏
 const handleCollapseMenu = () => {
   collapsed.value = !collapsed.value
 }
 
+// 最小化
 const handleMinimize = () => {
   consoleLog('最小化')
   getCurrentWindow().minimize()
 }
 
+// 最大化
 const handleToggleMaximize = () => {
   consoleLog('切换最大化')
   getCurrentWindow().toggleMaximize()
 }
 
+// 关闭
 const handleClose = () => {
   consoleLog('关闭')
   getCurrentWindow().close()
 }
 
 onMounted(async () => {
+  // 禁止鼠标侧键功能
   window.addEventListener('mouseup', (e) => {
     if (e.button === 3 || e.button === 4) e.preventDefault()
   })
@@ -165,7 +151,7 @@ const consoleLog = (msg: any) => {
   transition: transform 0.2s ease !important;
 }
 
-// 菜单选项——被选中
+// 菜单选项——选中
 :deep(.ant-menu-item-selected) {
   background-color: color.$light-background-second !important;
   color: color.$light-primary !important;
