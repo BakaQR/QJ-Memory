@@ -6,15 +6,14 @@
         colorPrimary: '#2592ff',
         fontSize: 14,
       },
-    }"
-  >
+    }">
     <el-config-provider :locale="localeElementPlus">
 
       <div class="w-screen! h-screen!">
         <a-layout class="w-full! h-full!">
-          <a-layout-header data-tauri-drag-region="deep" class="text-gray-900! bg-bgSecond! p-0! m-0! h-10! flex flex-row items-center">
+          <a-layout-header data-tauri-drag-region="deep" class="text-gray-900! bg-bgSecond! p-0! m-0! h-12! flex flex-row items-center">
             <!-- logo 区域 -->
-            <div class="h-full gap-2 ml-1 flex-1">
+            <div class="h-full gap-2 ml-2 flex-1">
               <div class="h-full flex flex-row items-center gap-2">
                 <img :src="logoUrl" class="size-8"/>
                 <div class="font-bold text-base">QJ-Memory</div>
@@ -31,7 +30,7 @@
           <a-layout class="flex! flex-row!">
             <a-layout-sider
               theme="light"
-              width="50"
+              width="48"
               collapsedWidth="0"
               v-model:collapsed="collapsed"
               :trigger="null"
@@ -79,7 +78,7 @@ const localeElementPlus = zhCN_ElementPlus
 
 // 当前路由信息
 const route = useRoute()
-// 菜单图标 与路由 routes 的顺序一一对应
+// 菜单图标 与路由 routes 的顺序对应
 const icons = [
   "lucide-extended:layout-dashboard-duotone",
   "lucide-extended:memory-stick-duotone",
@@ -87,7 +86,7 @@ const icons = [
   "lucide-extended:database-search-duotone",
   "lucide-extended:settings-duotone"
 ]
-// 路径与图标映射
+// 路由路径与图标映射
 const menuItems = computed((): {path: string, icon: string}[] => {
   return routes.map((item, index) => {
     return {
@@ -96,18 +95,17 @@ const menuItems = computed((): {path: string, icon: string}[] => {
     }
   })
 })
-
-// 侧边栏收缩用
-const collapsed = ref<boolean>(false)
-
 // 菜单选项 keys  用于路由跳转
 const selectedKeys = ref([route.path]);
+// 菜单选项点击处理
 const handleMenuClick = ({ key }: { key: string }) => {
   // router 是从 ./router 中导出的路由实例
   router.push(key)
 }
 
-// 收缩侧边栏
+// 侧边栏收缩
+const collapsed = ref<boolean>(false)
+// 侧边栏收放
 const handleCollapseMenu = () => {
   collapsed.value = !collapsed.value
 }
