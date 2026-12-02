@@ -11,12 +11,12 @@
 
       <div class="w-screen! h-screen!">
         <a-layout class="w-full! h-full!">
-          <a-layout-header data-tauri-drag-region="deep" class="text-gray-900! bg-bgSecond! p-0! m-0! h-12! flex flex-row items-center">
+          <a-layout-header data-tauri-drag-region="deep" class="text-primary! bg-bgSecond! p-0! m-0! h-12! flex flex-row items-center">
             <!-- logo 区域 -->
-            <div class="h-full gap-2 ml-2 flex-1">
-              <div class="h-full flex flex-row items-center gap-2">
+            <div class="h-full ml-2 flex-1">
+              <div class="h-full flex flex-row items-center gap-1">
                 <img :src="logoUrl" class="size-8"/>
-                <div class="font-bold text-base">QJ-Memory</div>
+                <div class="font-bold text-base ml-1">QJ-Memory</div>
                 <IconButton icon="lucide:panel-left" size="16" @click="handleCollapseMenu" />
               </div>
             </div>
@@ -30,7 +30,7 @@
           <a-layout class="flex! flex-row!">
             <a-layout-sider
               theme="light"
-              width="48"
+              width="38"
               collapsedWidth="0"
               v-model:collapsed="collapsed"
               :trigger="null"
@@ -45,7 +45,7 @@
                 @click="handleMenuClick"
               >
                 <a-menu-item v-for="item in menuItems" :key="item.path" class="px-0!">
-                  <div class="flex justify-center items-center h-10">
+                  <div class="flex justify-end items-center h-10">
                     <Icon :icon="item.icon" class="inline-block size-5"/>
                   </div>
                 </a-menu-item>

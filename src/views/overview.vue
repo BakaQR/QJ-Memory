@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full bg-bgSecond px-2">
+  <div class="w-full h-full bg-bgSecond px-4">
     <a-card :bordered="false">
       <div>
         <div>111</div>
