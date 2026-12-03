@@ -20,7 +20,8 @@ namespace QJMemory.HardwareMonitor
                 IsCpuEnabled = true,
                 IsGpuEnabled = true,
                 IsMemoryEnabled = true,
-                IsMotherboardEnabled = true
+                IsMotherboardEnabled = true,
+                IsStorageEnabled = true
             };
             _serializer = new JavaScriptSerializer
             {
