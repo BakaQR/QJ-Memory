@@ -1,7 +1,7 @@
 // Mole 相关函数和类型定义
 
 import { invoke } from "@tauri-apps/api/core"
-import { log } from "@renderer/utils/logger"
+import { log, logError } from "@renderer/utils/logger"
 
 export interface MoleStatusModel {
   cpu?: MoleStatusCpuModel
@@ -24,7 +24,7 @@ export const getMoleStatus = async () => {
     log('Mole', statusRes)
     return statusRes
   } catch (error) {
-    console.error(error)
+    logError('Mole', error)
     return null
   }
 }

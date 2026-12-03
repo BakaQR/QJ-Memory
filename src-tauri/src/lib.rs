@@ -1,7 +1,8 @@
-use tauri::Manager;
 use notify_rust::{Notification as DesktopNotification, Urgency};
-mod tray;
+use tauri::Manager;
+mod hardware_monitor;
 mod mole;
+mod tray;
 
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 // #[tauri::command]
@@ -40,7 +41,9 @@ fn notify_sticky(
         // 开发模式（target/debug、target/release）沿用 PowerShell 的 AUMID，
         // 否则通知可能因为 AUMID 没注册而根本不显示。
         let exe = tauri::utils::platform::current_exe().map_err(|e| e.to_string())?;
-        let exe_dir = exe.parent().ok_or_else(|| "无法获取 exe 目录".to_string())?;
+        let exe_dir = exe
+            .parent()
+            .ok_or_else(|| "无法获取 exe 目录".to_string())?;
         let curr_dir = exe_dir.display().to_string();
         let is_dev = curr_dir.ends_with(format!("{SEP}target{SEP}debug").as_str())
             || curr_dir.ends_with(format!("{SEP}target{SEP}release").as_str());
@@ -88,10 +91,14 @@ fn notify_sticky(
 // 运行主函数
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
+        .manage(hardware_monitor::HardwareMonitorState::default())
         .plugin(tauri_plugin_cli::init())
-        .plugin(tauri_plugin_autostart::Builder::new().args(["--autostart"]).build(),)
+        .plugin(
+            tauri_plugin_autostart::Builder::new()
+                .args(["--autostart"])
+                .build(),
+        )
         .plugin(tauri_plugin_single_instance::init(|_app, _args, _cwd| {
             let _ = _app
                 .get_webview_window("main")
@@ -119,8 +126,19 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             // greet,
             notify_sticky,
-            mole::get_mole_status
+            mole::get_mole_status,
+            hardware_monitor::start_hardware_monitor,
+            hardware_monitor::stop_hardware_monitor
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application");
+
+    app.run(|app_handle, event| {
+        if let tauri::RunEvent::Exit = event {
+            let state = app_handle.state::<hardware_monitor::HardwareMonitorState>();
+            if let Err(error) = hardware_monitor::cleanup_on_exit(state.inner()) {
+                eprintln!("停止硬件监控服务失败：{error}");
+            }
+        }
+    });
 }

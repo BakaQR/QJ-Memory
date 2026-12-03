@@ -16,7 +16,7 @@
             <div class="h-full ml-2 flex-1">
               <div class="h-full flex flex-row items-center gap-1">
                 <img :src="logoUrl" class="size-8"/>
-                <div class="font-bold text-base ml-1">QJ-Memory</div>
+                <div class="font-bold text-base ml-1 text-textPrimary">QJ-Memory</div>
                 <IconButton icon="lucide:panel-left" size="16" @click="handleCollapseMenu" />
               </div>
             </div>
@@ -52,7 +52,8 @@
               </a-menu>
             </a-layout-sider>
             <a-layout-content>
-              <router-view />
+              <!-- <router-view /> -->
+              <div>{{ LHMStatus }}</div>
             </a-layout-content>
           </a-layout>
         </a-layout>
@@ -64,13 +65,16 @@
 
 <script setup lang="ts">
 import { router, routes } from './router'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import zhCN_AntDesignVue from 'ant-design-vue/es/locale/zh_CN'
 import zhCN_ElementPlus from 'element-plus/es/locale/lang/zh-cn'
 import logoUrl from '@renderer/assets/icon/logo.svg'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { Icon } from '@iconify/vue'
 import { useRoute } from 'vue-router'
+import { log, logError } from '@renderer/utils/logger'
+import { listen } from '@tauri-apps/api/event'
+import { invoke } from '@tauri-apps/api/core'
 
 // 组件语言设置
 const localeAntDesignVue = zhCN_AntDesignVue
@@ -112,34 +116,51 @@ const handleCollapseMenu = () => {
 
 // 最小化
 const handleMinimize = () => {
-  consoleLog('最小化')
+  log('App', '最小化')
   getCurrentWindow().minimize()
 }
-
 // 最大化
 const handleToggleMaximize = () => {
-  consoleLog('切换最大化')
+  log('App', '切换最大化')
   getCurrentWindow().toggleMaximize()
 }
-
 // 关闭
 const handleClose = () => {
-  consoleLog('关闭')
+  log('App', '关闭')
   getCurrentWindow().close()
 }
+
+let unlistenStatus: (() => void) | undefined
+let unlistenError: (() => void) | undefined
+const LHMStatus = ref()
 
 onMounted(async () => {
   // 禁止鼠标侧键功能
   window.addEventListener('mouseup', (e) => {
     if (e.button === 3 || e.button === 4) e.preventDefault()
   })
+
+  unlistenStatus = await listen('hardware-monitor-status', (event) => {
+    log('LHM','原始快照：', event.payload)
+    LHMStatus.value = JSON.stringify(event.payload, null, 2)
+  })
+
+  unlistenError = await listen('hardware-monitor-error', (event) => {
+    logError('LHM','错误：', event.payload)
+  })
+
+  try {
+    await invoke('start_hardware_monitor')
+  } catch (error) {
+    logError('LHM','启动服务失败：', error)
+  }
 })
 
-// 控制台输出
-const consoleLog = (msg: any) => {
-  const name = 'App'
-  console.log(`[${name}]: ${msg}`)
-}
+onBeforeUnmount(() => {
+  unlistenStatus?.()
+  unlistenError?.()
+})
+
 </script>
 <style scoped lang="scss">
 @use '_color';

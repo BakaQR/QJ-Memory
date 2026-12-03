@@ -38,8 +38,16 @@ Set a custom interval in milliseconds:
 .\src-hardware-monitor\bin\Release\QjMemory.HardwareMonitor.exe --interval-ms 2000
 ```
 
-Each stdout line has `schemaVersion`, `capturedAt`, `pawnIo`, and `hardware` fields. Hardware records include identifiers, names, types, sensor values, and nested sub-hardware. A sensor whose reading is unavailable has `value: null`. Diagnostics go to stderr, so stdout remains parseable NDJSON for a future Tauri process bridge.
+Each snapshot has `schemaVersion`, `capturedAt`, `pawnIo`, and `hardware` fields. Hardware records include identifiers, names, types, sensor values, and nested sub-hardware. A sensor whose reading is unavailable has `value: null`. Diagnostics go to stderr, so stdout remains parseable NDJSON.
+
+## Windows Service and named pipe
+
+`--service` starts the `QJMemoryHardwareMonitor` Windows Service host. The service streams the same NDJSON schema, one line per snapshot, through the local pipe `\\.\pipe\QjMemoryHardwareMonitor`. The pipe is one-way (service to Tauri): LocalSystem has full access and interactive users have read-only access. The service creates the first pipe instance and rejects remote clients; Tauri verifies that the pipe server PID matches the Service Control Manager's service PID and rejects snapshot lines larger than 1 MiB. The service stops after the client disconnects or if no client connects within 30 seconds; it does not reconnect automatically.
+
+The executable does not install or register the service. The NSIS installer must register it as a demand-start service running as LocalSystem and grant the desktop user only service start/query/stop rights. Tauri then starts/stops the service through the Windows Service Control Manager. Do not run the Tauri GUI as administrator.
+
+For an unprivileged local pipe test, `--pipe-console --pipe-name <unique-name> [--interval-ms 100..60000]` runs the same pipe server without registering a service. `tests/NamedPipeSmokeTest.ps1` verifies a JSON snapshot is received, the helper exits after client disconnect, and the server fails closed if another process already owns the pipe name.
 
 ## Current scope
 
-This first version enables CPU, GPU, memory, and motherboard sensors. PawnIO installation is intentionally not performed by this worker; missing PawnIO is reported in the JSON and unsupported readings remain unavailable. Driver installation belongs in the Tauri installer flow, which must request the required Windows authorization and preserve PawnIO's separate license/source obligations.
+This worker enables CPU, GPU, memory, and motherboard sensors. PawnIO installation is intentionally not performed by this worker; missing PawnIO is reported in the JSON and unsupported readings remain unavailable. Driver installation belongs in the Tauri installer flow, which must request the required Windows authorization and preserve PawnIO's separate license/source obligations.
