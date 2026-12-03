@@ -53,16 +53,16 @@ const buttonAttr = computed(() => {
       return {
         type: 'default',
         class: `
-          bg-bgSuccess!
-          text-SuccessText!
+          bg-successBg!
+          text-successText!
           border-successBorder!
 
           hover:bg-successBgHover!
-          hover:text-SuccessTextHover!
+          hover:text-successTextHover!
           hover:border-successBorderHover!
 
           active:bg-successBgActive!
-          active:text-SuccessTextActive!
+          active:text-successTextActive!
           active:border-successBorderActive!
         `
       }

@@ -22,7 +22,7 @@ export const COLOR = {
   light_success_border_active: '#5ee077',
   light_success_bg: '#EFFBF4',
   light_success_bg_hover: '#e8fff1',
-  light_success_bg_active: '#cbfcdb',
+  light_success_bg_active: '#ccf7da',
   light_success_text: '#4ccf94',
   light_success_text_hover: '#3dd15d',
   light_success_text_active: '#21bc41',

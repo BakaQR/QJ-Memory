@@ -24,10 +24,10 @@
   --color-successBorderActive: #5ee077;
   --color-successBg: #EFFBF4;
   --color-successBgHover: #e8fff1;
-  --color-successBgActive: #cbfcdb;
-  --color-SuccessText: #4ccf94;
-  --color-SuccessTextHover: #3dd15d;
-  --color-SuccessTextActive: #21bc41;
+  --color-successBgActive: #ccf7da;
+  --color-successText: #4ccf94;
+  --color-successTextHover: #3dd15d;
+  --color-successTextActive: #21bc41;
 
   /* 警告 */
   --color-warning: #faad14;
