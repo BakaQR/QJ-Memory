@@ -1,0 +1,45 @@
+# QJ-Memory Hardware Monitor Worker
+
+A small, headless .NET Framework worker that reads sensors through `LibreHardwareMonitorLib` and writes newline-delimited JSON (NDJSON) to stdout. It does not launch the LibreHardwareMonitor GUI and never displays an install prompt.
+
+## Requirements
+
+- Windows 10 version 1803 or later (includes .NET Framework 4.7.2 or a compatible later .NET Framework 4.x version).
+- .NET SDK/Visual Studio is needed on the development machine to build this project. The .NET SDK is not required on supported end-user Windows versions.
+
+## Build
+
+From the repository root:
+
+```powershell
+dotnet restore .\src-hardware-monitor\QjMemory.HardwareMonitor.csproj
+dotnet build .\src-hardware-monitor\QjMemory.HardwareMonitor.csproj -c Release
+```
+
+The executable and NuGet dependencies are written to `src-hardware-monitor/bin/Release/`.
+
+## Run
+
+One snapshot for a smoke test:
+
+```powershell
+.\src-hardware-monitor\bin\Release\QjMemory.HardwareMonitor.exe --once
+```
+
+Continuous monitoring (default: one JSON line per second):
+
+```powershell
+.\src-hardware-monitor\bin\Release\QjMemory.HardwareMonitor.exe
+```
+
+Set a custom interval in milliseconds:
+
+```powershell
+.\src-hardware-monitor\bin\Release\QjMemory.HardwareMonitor.exe --interval-ms 2000
+```
+
+Each stdout line has `schemaVersion`, `capturedAt`, `pawnIo`, and `hardware` fields. Hardware records include identifiers, names, types, sensor values, and nested sub-hardware. A sensor whose reading is unavailable has `value: null`. Diagnostics go to stderr, so stdout remains parseable NDJSON for a future Tauri process bridge.
+
+## Current scope
+
+This first version enables CPU, GPU, memory, and motherboard sensors. PawnIO installation is intentionally not performed by this worker; missing PawnIO is reported in the JSON and unsupported readings remain unavailable. Driver installation belongs in the Tauri installer flow, which must request the required Windows authorization and preserve PawnIO's separate license/source obligations.
