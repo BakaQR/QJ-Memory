@@ -4,7 +4,7 @@ A small, headless .NET Framework worker that reads sensors through `LibreHardwar
 
 ## Requirements
 
-- Windows 10 version 1803 or later (includes .NET Framework 4.7.2 or a compatible later .NET Framework 4.x version).
+- Windows x64, Windows 10 version 1803 or later (includes .NET Framework 4.7.2 or a compatible later .NET Framework 4.x version). The helper is currently pinned to `win-x64` to match the Tauri Windows target.
 - .NET SDK/Visual Studio is needed on the development machine to build this project. The .NET SDK is not required on supported end-user Windows versions.
 
 ## Build
