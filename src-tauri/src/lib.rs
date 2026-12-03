@@ -1,13 +1,13 @@
 use tauri::Manager;
 use notify_rust::{Notification as DesktopNotification, Urgency};
-
 mod tray;
+mod mole;
 
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
-}
+// #[tauri::command]
+// fn greet(name: &str) -> String {
+//     format!("Hello, {}! You've been greeted from Rust!", name)
+// }
 
 // 持久化通知
 #[tauri::command]
@@ -63,15 +63,6 @@ fn notify_sticky(
 //         .build()
 // }
 
-// 生产环境测试，允许快捷键
-// #[cfg(not(debug_assertions))]
-// fn prevent_default() -> tauri::plugin::TauriPlugin<tauri::Wry> {
-//     use tauri_plugin_prevent_default::Flags;
-//     tauri_plugin_prevent_default::Builder::new()
-//         .with_flags(Flags::CONTEXT_MENU | Flags::PRINT | Flags::DOWNLOADS)
-//         .build()
-// }
-
 // 生产环境阻止所有快捷键
 // #[cfg(not(debug_assertions))]
 // fn prevent_default() -> tauri::plugin::TauriPlugin<tauri::Wry> {
@@ -97,6 +88,7 @@ fn notify_sticky(
 // 运行主函数
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+
     tauri::Builder::default()
         .plugin(tauri_plugin_cli::init())
         .plugin(tauri_plugin_autostart::Builder::new().args(["--autostart"]).build(),)
@@ -124,7 +116,11 @@ pub fn run() {
             tray::create_tray(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![greet, notify_sticky])
+        .invoke_handler(tauri::generate_handler![
+            // greet,
+            notify_sticky,
+            mole::get_mole_status
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

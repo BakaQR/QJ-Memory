@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-/* tailwind 颜色  对齐 src\assets\style\_color.scss 中的颜色 */
+/* tailwind 颜色  */
+/* _color.scss  tailwind.css  color.ts  三个文件手动同步 */
 
 @theme {
-  /* 背景颜色 */
+  /* 背景 */
   --color-bgPrimary: #ffffff;
   --color-bgSecond: #f9f9f9;
   --color-bgSelected: #ececec;
   --color-bgActive: #dddddd;
 
-  /* 主题色 */
+  /* 主题 */
   --color-primary: #2592ff;
   --color-primaryHover: #79bbff;
   --color-primaryActive: #337ecc;
-  --color-danger: #F56C6C;
+
+  /* 成功 */
+  --color-success: #52C41A;
+  --color-successHover: #95DE64;
+  --color-successActive: #389E0D;
+  --color-successBorder: #afeac9;
+  --color-successBorderHover: #5ee077;
+  --color-successBorderActive: #5ee077;
+  --color-successBg: #EFFBF4;
+  --color-successBgHover: #e8fff1;
+  --color-successBgActive: #cbfcdb;
+  --color-SuccessText: #4ccf94;
+  --color-SuccessTextHover: #3dd15d;
+  --color-SuccessTextActive: #21bc41;
+
+  /* 警告 */
+  --color-warning: #faad14;
+  --color-warningHover: #ffd666;
+  --color-warningActive: #d48806;
+  --color-warningBorder: #ffe58f;
+  --color-warningBorderHover: #ffd666;
+  --color-warningBorderActive: #ffd666;
+  --color-warningBg: #fffbe6;
+  --color-warningBgHover: #fff6d0;
+  --color-warningBgActive: #ffeeac;
+  --color-warningText: #faad14;
+  --color-warningTextHover: #f5ba30;
+  --color-warningTextActive: #e6b411;
+
+  /* 危险 */
+  --color-danger: #ff4d4f;
   --color-dangerHover: #c45656;
-  --color-dangerActive: #f89898;
+  --color-dangerActive: #ff7875;
+
+  /* 信息 */
   --color-info: #909399;
   --color-infoHover: #73767a;
   --color-infoActive: #b1b3b8;
-  --color-primary: #303133;
-  --color-regular: #606266;
-  --color-secondary: #909399;
+
+  /* 文本 */
+  --color-textPrimary: #303133;
+  --color-textRegular: #606266;
+  --color-textSecondary: #909399;
+  --color-textInverse: #ffffff;
 
 }

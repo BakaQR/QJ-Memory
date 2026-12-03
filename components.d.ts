@@ -36,6 +36,7 @@ declare module 'vue' {
     ATextarea: typeof import('ant-design-vue/es')['Textarea']
     ATimePicker: typeof import('ant-design-vue/es/time-picker/dayjs')['TimePicker']
     ATooltip: typeof import('ant-design-vue/es')['Tooltip']
+    Button: typeof import('./src/components/button/Button.vue')['default']
     ButtonOption: typeof import('./src/components/settings/ButtonOption.vue')['default']
     ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
     ElDatePicker: typeof import('element-plus/es')['ElDatePicker']

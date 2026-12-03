@@ -1,16 +1,58 @@
-$light-background-primary: #fff;
+// scss 颜色变量
+// _color.scss  tailwind.css  color.ts  三个文件手动同步
+
+// 背景
+$light-background-primary: #ffffff;
 $light-background-second: #f9f9f9;
 $light-background-selected: #ececec;
 $light-background-active: #dddddd;
+
+// 主题
 $light-primary: #2592ff;
 $light-primary-hover: #79bbff;
 $light-primary-active: #337ecc;
-$light-danger: #F56C6C;
-$light-danger-active: #f89898;
+
+// 成功
+$light-success: #52C41A;
+$light-success-hover: #95DE64;
+$light-success-active: #389E0D;
+$light-success-border: #afeac9;
+$light-success-border-hover: #71e788;
+$light-success-border-active: #5ee077;
+$light-success-bg: #EFFBF4;
+$light-success-bg-hover: #e8fff1;
+$light-success-bg-active: #cbfcdb;
+$light-success-text: #4ccf94;
+$light-success-text-hover: #3dd15d;
+$light-success-text-active: #21bc41;
+
+// 警告
+$light-warning: #faad14;
+$light-warning-hover: #ffd666;
+$light-warning-active: #d48806;
+$light-warning-border: #ffe58f;
+$light-warning-border-hover: #ffd666;
+$light-warning-border-active: #ffd666;
+$light-warning-bg: #fffbe6;
+$light-warning-bg-hover: #fff6d0;
+$light-warning-bg-active: #ffeeac;
+$light-warning-text: #faad14;
+$light-warning-text-hover: #f5ba30;
+$light-warning-text-active: #e6b411;
+
+// 危险
+$light-danger: #ff4d4f;
 $light-danger-hover: #c45656;
+$light-danger-active: #ff7875;
+
+// 信息
 $light-info: #909399;
-$light-info-active: #b1b3b8;
 $light-info-hover: #73767a;
+$light-info-active: #b1b3b8;
+
+// 文本
 $light-text-primary: #303133;
 $light-text-regular: #606266;
 $light-text-secondary: #909399;
+$light-text-inverse: #ffffff;
+
