@@ -1,7 +1,6 @@
 export const log = (name: string, ...args: any[]) => {
   console.log(`[${name}]: `, ...args)
 }
-
 export const logWarn = (name: string, ...args: any[]) => {
   console.warn(`[${name}]: `, ...args)
 }

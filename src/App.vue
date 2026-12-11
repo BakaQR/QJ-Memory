@@ -52,8 +52,11 @@
               </a-menu>
             </a-layout-sider>
             <a-layout-content>
-              <!-- <router-view /> -->
-              <div>{{ LHMStatus }}</div>
+              <div>
+                <el-scrollbar style="height: calc(100vh - 48px)">
+                  <router-view />
+                </el-scrollbar>
+              </div>
             </a-layout-content>
           </a-layout>
         </a-layout>
@@ -65,16 +68,14 @@
 
 <script setup lang="ts">
 import { router, routes } from './router'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import zhCN_AntDesignVue from 'ant-design-vue/es/locale/zh_CN'
 import zhCN_ElementPlus from 'element-plus/es/locale/lang/zh-cn'
 import logoUrl from '@renderer/assets/icon/logo.svg'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { Icon } from '@iconify/vue'
 import { useRoute } from 'vue-router'
-import { log, logError } from '@renderer/utils/logger'
-import { listen } from '@tauri-apps/api/event'
-import { invoke } from '@tauri-apps/api/core'
+import { log } from '@renderer/utils/logger'
 
 // 组件语言设置
 const localeAntDesignVue = zhCN_AntDesignVue
@@ -130,35 +131,11 @@ const handleClose = () => {
   getCurrentWindow().close()
 }
 
-let unlistenStatus: (() => void) | undefined
-let unlistenError: (() => void) | undefined
-const LHMStatus = ref()
-
 onMounted(async () => {
   // 禁止鼠标侧键功能
   window.addEventListener('mouseup', (e) => {
     if (e.button === 3 || e.button === 4) e.preventDefault()
   })
-
-  unlistenStatus = await listen('hardware-monitor-status', (event) => {
-    log('LHM','原始快照：', event.payload)
-    LHMStatus.value = JSON.stringify(event.payload, null, 2)
-  })
-
-  unlistenError = await listen('hardware-monitor-error', (event) => {
-    logError('LHM','错误：', event.payload)
-  })
-
-  try {
-    await invoke('start_hardware_monitor')
-  } catch (error) {
-    logError('LHM','启动服务失败：', error)
-  }
-})
-
-onBeforeUnmount(() => {
-  unlistenStatus?.()
-  unlistenError?.()
 })
 
 </script>
